@@ -1,0 +1,761 @@
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Final JavaScript Exam</title>
+    <style>
+        :root{
+        --bg:#fbf7fb;
+        --card:#ffffff;
+        --text:#111827;
+        --muted:#6b7280;
+
+        /* Eduzah Brand */
+        --primary:#d91b5b;     /* Primary Red */
+        --secondary:#faa633;   /* Secondary Orange */
+        --purple:#672d86;      /* Purple */
+        --dark:#321d3d;        /* Dark Purple */
+
+        --danger:#d91b5b;
+        --border:rgba(50,29,61,.14);
+        }
+        *{box-sizing:border-box}
+        body{
+        margin:0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        background: radial-gradient(1200px 500px at 20% 0%, rgba(217,27,91,.10), transparent 60%), var(--bg);
+        color:var(--text);
+        }
+        header{
+        background:linear-gradient(135deg, var(--dark), var(--purple));
+        border-bottom:1px solid rgba(255,255,255,.12);
+        position:sticky; top:0; z-index:10;
+        }
+        .wrap{max-width:980px; margin:0 auto; padding:16px;}
+        .topbar{
+        display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+        }
+        .brand{
+        display:flex; gap:10px; align-items:center;
+        font-weight:700;
+        color:#fff;
+        }
+        .badge{
+        background:rgba(250,166,51,.16);
+        color:var(--secondary);
+        padding:6px 10px;
+        border-radius:999px;
+        font-size:12px;
+        font-weight:700;
+        border:1px solid rgba(255,255,255,.14);
+        white-space:nowrap;
+        }
+        .timer{
+        display:flex; gap:10px; align-items:center;
+        font-weight:700;
+        flex-wrap:wrap;
+        justify-content:flex-start;
+        }
+        .timer .time{
+        background:rgba(255,255,255,.14);
+        border:1px solid rgba(255,255,255,.18);
+        color:#fff;
+        padding:8px 12px;
+        border-radius:10px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing:.5px;
+        min-width:110px;
+        text-align:center;
+        white-space:nowrap;
+        }
+        .timer .warn{background: rgba(217,27,91,.25); border-color: rgba(217,27,91,.35);}
+
+        .grid{
+        display:grid;
+        grid-template-columns: 1fr;
+        gap:14px;
+        padding:16px 0 28px;
+        }
+        .card{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:14px;
+        padding:16px;
+        box-shadow: 0 8px 22px rgba(50,29,61,.06);
+        }
+        .row{
+        display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+        }
+        .muted{color:var(--muted)}
+        .qhead{
+        display:flex; gap:10px; align-items:flex-start; justify-content:space-between;
+        margin-bottom:10px;
+        }
+        .qno{
+        min-width:110px;
+        font-weight:900;
+        color:#0f172a;
+        white-space:nowrap;
+        }
+        .qmeta{
+        display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+        justify-content:flex-start;
+        margin-top:6px;
+        }
+        .pill{
+        border:1px solid var(--border);
+        color:var(--muted);
+        padding:3px 8px;
+        border-radius:999px;
+        font-size:12px;
+        background: rgba(217,27,91,.03);
+        }
+        pre{
+        background:#120a16;
+        color:#e5e7eb;
+        padding:12px;
+        border-radius:12px;
+        overflow:auto;
+        direction:ltr;
+        }
+        code{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+        .options{
+        display:grid;
+        grid-template-columns: 1fr;
+        gap:10px;
+        margin-top:10px;
+        }
+        .opt{
+        border:1px solid var(--border);
+        border-radius:12px;
+        padding:10px 12px;
+        display:flex; gap:10px; align-items:flex-start;
+        cursor:pointer;
+        transition: border-color .15s ease, background .15s ease;
+        }
+        .opt:hover{border-color:rgba(217,27,91,.35); background:rgba(217,27,91,.04)}
+        .opt input{margin-top:3px}
+        .fill{
+        width:100%;
+        padding:10px 12px;
+        border:1px solid var(--border);
+        border-radius:12px;
+        font-size:14px;
+        outline:none;
+        background:#fff;
+        }
+        .fill:focus{border-color:rgba(217,27,91,.55); box-shadow:0 0 0 3px rgba(217,27,91,.14)}
+        .actions{
+        display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-start;
+        margin-top:14px;
+        }
+        button{
+        border:0;
+        background:#111827;
+        color:#fff;
+        padding:10px 14px;
+        border-radius:12px;
+        cursor:pointer;
+        font-weight:800;
+        white-space:nowrap;
+        }
+        button.secondary{
+        background:#fff;
+        color:var(--dark);
+        border:1px solid var(--border);
+        }
+        button.primary{background:var(--primary)}
+        button.danger{background:var(--primary)}
+        button:disabled{opacity:.55; cursor:not-allowed}
+
+        .resultBox{
+        border:1px solid var(--border);
+        background:#fff;
+        border-radius:14px;
+        padding:14px;
+        }
+        .score{
+        font-size:28px;
+        font-weight:900;
+        margin:8px 0 2px;
+        }
+        .wrongItem{
+        border:1px solid var(--border);
+        border-radius:14px;
+        padding:12px;
+        margin-top:10px;
+        background:#fff;
+        }
+        .wrongItem .title{
+        font-weight:900;
+        margin-bottom:6px;
+        }
+        .ok{color:var(--purple); font-weight:900}
+        .bad{color:var(--primary); font-weight:900}
+        .small{font-size:12px}
+        .ltr{direction:ltr; text-align:left}
+
+        .nameBox{
+        max-width:260px;
+        min-width:220px;
+        border-color: rgba(255,255,255,.25);
+        background: rgba(255,255,255,.10);
+        color:#fff;
+        }
+        .nameBox::placeholder{color: rgba(255,255,255,.75)}
+        .nameBox:focus{
+        border-color: rgba(250,166,51,.75);
+        box-shadow: 0 0 0 3px rgba(250,166,51,.18);
+        }
+    </style>
+    </head>
+    <body>
+    <header>
+    <div class="wrap">
+        <div class="topbar">
+        <div class="brand">
+            <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;color:#fff;font-weight:900">JS</div>
+            <div>
+            <div>Final JavaScript Exam</div>
+            </div>
+        </div>
+
+        <div class="timer">
+            <input id="studentName" class="fill nameBox" placeholder="اكتب اسمك هنا..." autocomplete="off" />
+            <div class="time" id="timer">45:00</div>
+
+            <!-- ✅ Submit جنب الـ Timer -->
+            <button class="danger" id="submitBtn" disabled>Submit</button>
+
+            <span class="badge" id="statusBadge">In Progress</span>
+        </div>
+        </div>
+    </div>
+    </header>
+
+    <main class="wrap">
+    <div class="grid" id="exam"></div>
+
+    <div class="card">
+        <div class="actions">
+    <div class="actions">
+        <button class="primary" id="submitBtn2" disabled>Submit Exam</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+        </div>
+            </div>
+    </div>
+
+    <div id="result" style="margin: 10px 0 40px;"></div>
+    </main>
+
+    <script>
+    // =========================
+    // 1) Question Bank (Base)
+    // =========================
+    const QUESTIONS = [
+        // Basics
+        qMCQ("B1", "يعني إيه Scope؟", ["شكل الكود", "مدى رؤية المتغيرات", "نوع المتغير", "سرعة التنفيذ"], "مدى رؤية المتغيرات",
+        "Scope يعني المتغير يتشاف ويتستخدم فين (Global / Function / Block)."),
+        qTF("B2", "المتغير اللي بيتعرف بره أي function يعتبر Global.", true,
+        "أي متغير خارج الدوال/البلوكات بيبقى Global scope (في نفس الملف/السكريبت)."),
+        qMCQ("B3", "let و const بيدعموا أي نوع Scope؟", ["Function فقط", "Global فقط", "Block Scope", "مفيش Scope"], "Block Scope",
+        "let/const ليهم Block Scope جوه { }."),
+        qMCQ("B4", "var جوه block { } بيبقى:", ["Block scoped", "Function scoped", "Module scoped", "Static scoped"], "Function scoped",
+        "var ملوش Block Scope، هو Function Scope."),
+        qMCQ("B5", "Hoisting بيرفع إيه لفوق؟", ["initialization بس", "declaration بس", "الـ console.log", "الـ if"], "declaration بس",
+        "JavaScript بتعمل hoist للتصريحات (declarations) مش التهيئة (initialization)."),
+        qMCQ("B6", "لو استخدمت let قبل تعريفه بيحصل:", ["undefined", "ReferenceError", "SyntaxError", "null"], "ReferenceError",
+        "let/const في TDZ قبل التعريف، فبيطلع ReferenceError."),
+        qTF("B7", "\"use strict\" يمنع إنشاء متغيرات global بالغلط.", true,
+        "Strict mode يمنع إنك تكتب متغير من غير let/const/var."),
+        qMCQ("B8", "في strict mode، this داخل function اتنادت لوحدها بتكون:", ["window", "undefined", "document", "null"], "undefined",
+        "في strict mode this داخل function عادية بتبقى undefined."),
+        qMCQ("B9", "أكتر اختيار صح للمشاريع الحديثة:", ["var بس", "let/const + strict", "بدون تعريف متغيرات", "eval"], "let/const + strict",
+        "أفضل ممارسة: let/const واستخدم strict أو ES modules."),
+
+        // Debugging
+        qMCQ("D1", "Debugging معناها:", ["تسريع الكود", "كتابة كود جديد", "اكتشاف الأخطاء وإصلاحها", "تشغيل السيرفر"], "اكتشاف الأخطاء وإصلاحها",
+        "Debugging = تلاقي bug وتفهمه وتصلحه."),
+        qMCQ("D2", "console.log فائدته الأساسية:", ["يرسم UI", "يطبع قيم للتتبع", "يحفظ في DB", "يعمل refresh"], "يطبع قيم للتتبع",
+        "console.log أداة تتبع سريعة لقيم المتغيرات ومراحل التنفيذ."),
+        qMCQ("D3", "ReferenceError بيظهر لما:", ["نكتب قوس غلط", "نستخدم متغير مش متعرف", "نقسم على صفر", "ننسى ;"], "نستخدم متغير مش متعرف",
+        "ReferenceError = variable is not defined."),
+        qMCQ("D4", "Breakpoint بيعمل:", ["يمسح الذاكرة", "يوقف التنفيذ عند سطر", "يضيف متغيرات", "يشغل strict"], "يوقف التنفيذ عند سطر",
+        "Breakpoints بتخليك توقف وتشوف القيم Step by Step."),
+        qMCQ("D5", "Async غالبًا بنشوفه مع:", ["for فقط", "setTimeout / fetch", "if فقط", "switch فقط"], "setTimeout / fetch",
+        "Async = تنفيذ متأخر زي timers و API calls."),
+
+        // RegExp
+        qMCQ("R1", "RegExp يعني:", ["نوع Array", "نمط بحث داخل النص", "نوع Number", "نوع Object عادي"], "نمط بحث داخل النص",
+        "Regex/RegExp = Pattern للبحث/التحقق داخل Strings."),
+        qMCQ("R2", "الرمز \\d في regex يعني:", ["حرف", "رقم", "مسافة", "نقطة"], "رقم",
+        "\\d = digit (0-9)."),
+        qMCQ("R3", "Flag g يعني:", ["ignore case", "كل المطابقات", "multiline", "unicode"], "كل المطابقات",
+        "g = global match (كل النتائج مش أول نتيجة بس)."),
+        qMCQ("R4", "^ في regex معناها غالبًا:", ["نهاية النص", "بداية النص", "أي رقم", "مسافة"], "بداية النص",
+        "^ = بداية النص/السطر (مع m)."),
+        qMCQ("R5", "$ في regex معناها:", ["نهاية النص", "بداية النص", "أي حرف", "نفي"], "نهاية النص",
+        "$ = نهاية النص/السطر."),
+        qMCQ("R6", "Quantifier + معناها:", ["0 أو أكثر", "1 أو أكثر", "0 أو 1", "بالظبط 2"], "1 أو أكثر",
+        "+ = واحد أو أكثر."),
+        qMCQ("R7", "Lookahead (?=...) بيعمل:", ["يمسك الحروف", "يتأكد من اللي بعد الماتش", "يتأكد من اللي قبل الماتش", "يحذف النص"], "يتأكد من اللي بعد الماتش",
+        "Lookahead شرط بعد الماتش بدون ما يضيفه للنتيجة."),
+
+        // JSON
+        qMCQ("J1", "JSON معناها:", ["Java Syntax", "JavaScript Object Notation", "Join String Object", "Just Simple Object"], "JavaScript Object Notation",
+        "JSON صيغة لتبادل البيانات بين Front/Back."),
+        qMCQ("J2", "تحويل JSON string إلى Object يتم بـ:", ["JSON.stringify", "JSON.parse", "toString", "split"], "JSON.parse",
+        "parse: string -> object."),
+        qMCQ("J3", "تحويل Object إلى JSON string يتم بـ:", ["JSON.stringify", "JSON.parse", "join", "match"], "JSON.stringify",
+        "stringify: object -> string."),
+        qTF("J4", "في JSON المفاتيح لازم تكون بين علامات تنصيص \" \".", true,
+        "في JSON القياسي keys لازم تكون strings داخل quotes."),
+
+        // DOM
+        qMCQ("DOM1", "document.getElementById بيرجع:", ["String", "Element", "Number", "Boolean"], "Element",
+        "بيرجع عنصر DOM تقدر تعدل عليه."),
+        qMCQ("DOM2", "لتغيير نص عنصر:", ["innerHTML", "push", "pop", "map"], "innerHTML",
+        "innerHTML أو textContent لتغيير النص."),
+
+        // Output
+        qMCQ("O1", "ناتج الكود: var x; console.log(x);", ["5", "undefined", "null", "Error"], "undefined",
+        "var بيتهيأ بـ undefined."),
+        qMCQ("O2", "ناتج: console.log(typeof []);", ["array", "object", "list", "undefined"], "object",
+        "في JS array نوعها object (لكن Array.isArray يفرق)."),
+        qMCQ("O3", "أي واحدة تعمل const غلط؟", ["const a=1;", "const a;", "const a=1; a=2;", "B و C"], "B و C",
+        "const لازم قيمة وقت التعريف ومينفعش تعيد إسنادها."),
+
+        // Fill
+        qFill("F1", "اكتب الكلمة اللي بتستخدمها لطباعة في الـ console:", ["console.log", "console.log()"],
+        "أشهر طباعة للتتبع هي console.log()."),
+        qFill("F2", "اكتب الدالة اللي بتحول JSON string إلى Object:", ["JSON.parse", "json.parse", "JSON.parse()"],
+        "JSON.parse بتحول string إلى object."),
+        qFill("F3", "اكتب flag اللي بيخلي البحث case-insensitive:", ["i"],
+        "Flag i = ignore case."),
+    ];
+
+    // =========================
+    // 2) Extra pool (VARIED) بدل التكرار
+    // =========================
+    const EXTRA_POOL = [
+        qTF("B10","var ينفع يتعاد تعريفه في نفس scope.", true, "var يسمح بإعادة التعريف في نفس النطاق."),
+        qTF("B11","let ينفع يتعاد تعريفه في نفس block.", false, "let لا يسمح بإعادة التعريف داخل نفس block."),
+        qMCQ("B12","أفضل اختيار لتعريف متغير بيتغير:", ["const","let","var","function"], "let", "let للمتغيرات القابلة للتغيير."),
+        qMCQ("B13","أفضل اختيار لتعريف ثابت:", ["const","let","var","switch"], "const", "const للثوابت."),
+        qMCQ("B14","Block يعني:", ["()", "[]", "{}", "<>"], "{}", "Block بين { }."),
+        qMCQ("D6","أول حاجة تبص عليها لما الكود يبوظ:", ["الـ Console", "الـ CPU", "الـ RAM", "الـ URL"], "الـ Console", "Console بتوضح errors."),
+        qMCQ("D7","لو النتيجة غلط بدون error ده غالبًا:", ["Syntax error","Logic bug","Network error","Compiler"], "Logic bug", "دي أخطاء منطقية."),
+        qMCQ("R8","\\s في regex يعني:", ["رقم","مسافة","حرف","نهاية"], "مسافة", "\\s = whitespace."),
+        qMCQ("R9","\\w في regex يعني:", ["حرف/رقم/_","مسافة","نقطة","سطر جديد"], "حرف/رقم/_", "\\w = word char."),
+        qMCQ("R10","[A-Z] يعني:", ["حرف كبير", "حرف صغير", "رقم", "مسافة"], "حرف كبير", "رينج حروف كبيرة."),
+        qMCQ("R11","[^0-9] يعني:", ["أي رقم","أي حاجة مش رقم","نهاية النص","بداية النص"], "أي حاجة مش رقم", "^ داخل [] = نفي."),
+        qMCQ("R12","* معناها:", ["واحد أو أكثر","صفر أو أكثر","صفر أو واحد","بالظبط 3"], "صفر أو أكثر", "* = 0+"),
+        qMCQ("R13","? معناها:", ["0 أو 1","1+","0+","بالظبط 2"], "0 أو 1", "? optional"),
+        qMCQ("J5","JSON بيسمح بـ undefined؟", ["نعم","لا"], "لا", "JSON لا يدعم undefined أو functions."),
+        qMCQ("J6","أفضل صيغة APIs حديثة:", ["XML","JSON","CSV","TXT"], "JSON", "معظم APIs الحديثة JSON."),
+        qMCQ("DOM3","event listener بيتضاف بـ:", ["addEventListener","onClick()","listen()","hook()"], "addEventListener", "الدالة الرسمية addEventListener."),
+        qMCQ("O4","ناتج: '5' + 2", ["7","52","Error","undefined"], "52", "الجمع مع string يعمل concat."),
+        qMCQ("O5","ناتج: '5' - 2", ["3","52","Error","undefined"], "3", "الطرح يحول لرقم."),
+        qFill("F4","اكتب method اللي بتستبدل نص في string:", ["replace","replace()"], "String.replace للاستبدال."),
+        qFill("F5","اكتب flag اللي بيرجع كل المطابقات:", ["g"], "g = global."),
+
+        // More variety
+        qMCQ("V1","أي واحدة primitive type؟", ["Object","Array","String","Function"], "String", "String من الـ primitives."),
+        qMCQ("V2","Array.isArray([]) بيرجع:", ["true","false","Error","undefined"], "true", "بيتحقق إذا كانت Array."),
+        qMCQ("V3","أي method بتحول النص لحروف كبيرة؟", ["toUpperCase","upper","capitalize","toCaps"], "toUpperCase", "String.toUpperCase()."),
+        qMCQ("V4","ناتج: Boolean('')", ["true","false","Error","null"], "false", "الـ empty string = falsy."),
+        qMCQ("V5","=== معناها:", ["مقارنة بالقيمة فقط","مقارنة بالقيمة والنوع","إسناد","زيادة"], "مقارنة بالقيمة والنوع", "Strict equality."),
+        qMCQ("V6","أفضل طريقة لكتابة Template String:", ["'Hello ' + name","`Hello ${name}`","name + Hello","Hello(name)"], "`Hello ${name}`", "Template literals."),
+        qMCQ("V7","ناتج: [1,2,3].length", ["2","3","1","Error"], "3", "length = عدد العناصر."),
+        qMCQ("V8","push بيعمل:", ["يزود عنصر في الآخر","يحذف عنصر","يرتب","يفلتر"], "يزود عنصر في الآخر", "push adds to end."),
+        qMCQ("V9","pop بيعمل:", ["يزود عنصر","يحذف آخر عنصر","يحذف أول عنصر","ينسخ array"], "يحذف آخر عنصر", "pop removes last."),
+        qMCQ("V10","map بيرجع:", ["عنصر واحد","Array جديدة","String","Number"], "Array جديدة", "map returns new array."),
+        qMCQ("V11","filter بيرجع:", ["Array جديدة","Boolean","Object","null"], "Array جديدة", "filter returns new array."),
+        qMCQ("V12","typeof null =", ["null","object","undefined","number"], "object", "دي من غرائب JS."),
+        qMCQ("V13","NaN معناها:", ["رقم صحيح","Not a Number","Null as Number","New async Node"], "Not a Number", "قيمة خاصة لنتائج غير رقمية."),
+        qMCQ("V14","parseInt('08') =", ["8","0","Error","undefined"], "8", "بيحول لـ int."),
+        qMCQ("V15","أفضل استخدام لـ try/catch:", ["تنسيق CSS","التعامل مع أخطاء runtime","تسريع loop","منع hoisting"], "التعامل مع أخطاء runtime", "لإدارة exceptions."),
+    ];
+
+    // Build BANK to exactly 60 without repetition
+    const BANK = (() => {
+        const base = [...QUESTIONS];
+        const needed = 60 - base.length;
+        const extras = EXTRA_POOL.slice(0, Math.max(0, needed));
+        return [...base, ...extras].slice(0, 60);
+    })();
+
+    // =========================
+    // 3) Timer (45 mins)
+    // =========================
+    const TOTAL_SECONDS = 45 * 60;
+    let secondsLeft = TOTAL_SECONDS;
+    let timerId = null;
+    let submitted = false;
+
+    // =========================
+    // 4) DOM Refs
+    // =========================
+    const examEl = document.getElementById("exam");
+    const resultEl = document.getElementById("result");
+    const statusBadge = document.getElementById("statusBadge");
+    const timerEl = document.getElementById("timer");
+    const submitBtn = document.getElementById("submitBtn");
+    const nameInput = document.getElementById("studentName");
+
+    const answers = new Map();
+
+    function isNameValid(){
+        const name = (nameInput.value || "").trim();
+        return name.length >= 3;
+    }
+
+    function getAnsweredCount(){
+        return BANK.reduce((acc, q) => {
+        const v = answers.get(q.id);
+        if (q.type === "fill") return acc + (v && String(v).trim().length ? 1 : 0);
+        return acc + (v ? 1 : 0);
+        }, 0);
+    }
+
+    function firstUnansweredIndex(){
+        return BANK.findIndex(q => {
+        const v = answers.get(q.id);
+        if (q.type === "fill") return !(v && String(v).trim().length);
+        return !v;
+        });
+    }
+
+    // =========================
+    // 5) Render
+    // =========================
+    function renderExam(){
+        examEl.innerHTML = "";
+        BANK.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "qhead";
+
+        const left = document.createElement("div");
+        left.style.flex = "1";
+
+        const qno = document.createElement("div");
+        qno.className = "qno";
+        qno.textContent = `Question ${idx+1}`; // ✅ English
+
+        const title = document.createElement("div");
+        title.style.fontWeight = "900";
+        title.textContent = q.text;
+
+        const meta = document.createElement("div");
+        meta.className = "qmeta";
+        meta.innerHTML = `<span class="pill">${labelType(q.type)}</span>`; // ✅ no ID
+
+        left.appendChild(qno);
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        head.appendChild(left);
+        card.appendChild(head);
+
+        if (q.code) {
+            const pre = document.createElement("pre");
+            pre.className = "ltr";
+            pre.innerHTML = `<code>${escapeHtml(q.code)}</code>`;
+            card.appendChild(pre);
+        }
+
+        if (q.type === "mcq" || q.type === "tf") {
+            const opts = document.createElement("div");
+            opts.className = "options";
+            q.options.forEach(opt => {
+            const label = document.createElement("label");
+            label.className = "opt";
+            const inp = document.createElement("input");
+            inp.type = "radio";
+            inp.name = q.id;
+            inp.value = opt;
+            inp.checked = answers.get(q.id) === opt;
+            inp.addEventListener("change", () => {
+                answers.set(q.id, opt);
+                updateSubmitState();
+            });
+            const span = document.createElement("div");
+            span.textContent = opt;
+            label.appendChild(inp);
+            label.appendChild(span);
+            opts.appendChild(label);
+            });
+            card.appendChild(opts);
+        } else if (q.type === "fill") {
+            const input = document.createElement("input");
+            input.className = "fill ltr";
+            input.placeholder = "Type your answer...";
+            input.value = answers.get(q.id) ?? "";
+            input.addEventListener("input", () => {
+            answers.set(q.id, input.value);
+            updateSubmitState();
+            });
+            card.appendChild(input);
+        }
+
+        examEl.appendChild(card);
+        });
+
+        updateSubmitState();
+    }
+
+    function labelType(t){
+        if (t === "mcq") return "MCQ";
+        if (t === "tf") return "True/False";
+        if (t === "fill") return "Fill";
+        return t;
+    }
+
+    function updateSubmitState(){
+        const allAnswered = getAnsweredCount() === BANK.length;
+        const canSubmit = allAnswered && isNameValid() && !submitted;
+        submitBtn.disabled = !canSubmit;
+
+        if (!submitted){
+        statusBadge.textContent = canSubmit ? "Ready" : "In Progress";
+        }
+    }
+
+    // =========================
+    // 6) Grade + Result
+    // =========================
+    function grade(){
+        let correct = 0;
+        const wrong = [];
+
+        BANK.forEach((q, idx) => {
+        const userAns = answers.get(q.id);
+        const isCorrect = checkAnswer(q, userAns);
+
+        if (isCorrect) correct++;
+        else {
+            wrong.push({
+            idx: idx+1,
+            text: q.text,
+            userAns: formatUserAnswer(q, userAns),
+            correctAns: formatCorrectAnswer(q),
+            explanation: q.explanation
+            });
+        }
+        });
+
+        const total = BANK.length;
+        const percent = Math.round((correct / total) * 100);
+        return { correct, total, percent, wrong };
+    }
+
+    function checkAnswer(q, userAns){
+        if (q.type === "mcq" || q.type === "tf") return userAns === q.correct;
+        if (q.type === "fill") {
+        const v = (userAns ?? "").toString().trim();
+        if (!v) return false;
+        const lowered = v.toLowerCase();
+        return q.accept.some(a => a.toLowerCase() === lowered);
+        }
+        return false;
+    }
+
+    function formatUserAnswer(q, userAns){
+        if (q.type === "fill") return (userAns ?? "").toString().trim() || "(no answer)";
+        return userAns ?? "(no answer)";
+    }
+
+    function formatCorrectAnswer(q){
+        if (q.type === "fill") return q.accept[0];
+        return q.correct;
+    }
+
+    function showResult(report){
+        const { correct, total, percent, wrong } = report;
+        const studentName = (nameInput.value || "").trim();
+
+        const box = document.createElement("div");
+        box.className = "resultBox";
+
+        box.innerHTML = `
+        <div class="row">
+            <div>
+            <div style="font-weight:900">Result</div>
+            <div class="muted small">Student: <b>${escapeHtml(studentName)}</b></div>
+            </div>
+            <div class="badge">Submitted</div>
+        </div>
+        <div class="score">${correct} / ${total}</div>
+        <div class="muted">Percent: <span style="font-weight:900">${percent}%</span></div>
+        <div style="margin-top:10px">
+            ${percent >= 60
+            ? `<div class="ok">✅ Passed</div>`
+            : `<div class="bad">❌ Failed</div>`
+            }
+        </div>
+        `;
+
+        if (wrong.length) {
+        const wTitle = document.createElement("div");
+        wTitle.style.marginTop = "14px";
+        wTitle.style.fontWeight = "900";
+        wTitle.textContent = `Wrong Answers (${wrong.length})`;
+        box.appendChild(wTitle);
+
+        wrong.forEach(w => {
+            const item = document.createElement("div");
+            item.className = "wrongItem";
+            item.innerHTML = `
+            <div class="title">Question ${w.idx}</div>
+            <div style="margin-bottom:8px">${escapeHtml(w.text)}</div>
+            <div class="small"><span class="bad">Your answer:</span> <span class="ltr">${escapeHtml(w.userAns)}</span></div>
+            <div class="small"><span class="ok">Correct:</span> <span class="ltr">${escapeHtml(w.correctAns)}</span></div>
+            <div class="small muted" style="margin-top:6px"><b>Explanation:</b> ${escapeHtml(w.explanation || "—")}</div>
+            `;
+            box.appendChild(item);
+        });
+        } else {
+        const allOk = document.createElement("div");
+        allOk.style.marginTop = "14px";
+        allOk.className = "ok";
+        allOk.textContent = "✅ Perfect! All answers are correct.";
+        box.appendChild(allOk);
+        }
+
+        resultEl.innerHTML = "";
+        resultEl.appendChild(box);
+    }
+
+    function submitExam(reason){
+        if (submitted) return;
+
+        if (!isNameValid()){
+        alert("من فضلك اكتب اسمك الأول (3 حروف على الأقل).");
+        nameInput.focus();
+        return;
+        }
+
+        const answeredCount = getAnsweredCount();
+        if (answeredCount < BANK.length){
+        const i = firstUnansweredIndex();
+        alert(`لازم تجاوب على كل الأسئلة قبل الـ Submit.\nلسه ناقص ${BANK.length - answeredCount} سؤال.`);
+        const firstCard = examEl.children[i];
+        if (firstCard) firstCard.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+        }
+
+        submitted = true;
+
+        statusBadge.textContent = reason ? `Submitted (${reason})` : "Submitted";
+        statusBadge.style.background = "rgba(217,27,91,.18)";
+        statusBadge.style.color = "#ffffff";
+
+        clearInterval(timerId);
+
+document.querySelectorAll("input, button").forEach(el => {
+            if (el.id === "resetBtn") return;
+        el.disabled = true;
+        });
+
+        const report = grade();
+        showResult(report);
+
+        resultEl.scrollIntoView({behavior:"smooth"});
+    }
+
+    // =========================
+    // 7) Timer
+    // =========================
+    function formatTime(secs){
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    }
+
+    function startTimer(){
+        timerEl.textContent = formatTime(secondsLeft);
+        timerId = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+            timerEl.textContent = "00:00";
+            submitExam("Time Up");
+            return;
+        }
+        timerEl.textContent = formatTime(secondsLeft);
+        if (secondsLeft <= 5 * 60) timerEl.classList.add("warn");
+        }, 1000);
+    }
+
+    // =========================
+    // 8) Helpers
+    // =========================
+    function qMCQ(id, text, options, correct, explanation, code){
+        return { id, type:"mcq", text, options, correct, explanation, code };
+    }
+    function qTF(id, text, correctBool, explanation, code){
+        return { id, type:"tf", text, options:["True","False"], correct: correctBool ? "True" : "False", explanation, code };
+    }
+    function qFill(id, text, accept, explanation, code){
+        return { id, type:"fill", text, accept, explanation, code };
+    }
+
+    function escapeHtml(str){
+        return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // =========================
+    // 9) Buttons + Guards
+    // =========================
+    submitBtn.addEventListener("click", () => submitExam("Manual"));
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+        submitted = false;
+        answers.clear();
+        resultEl.innerHTML = "";
+        secondsLeft = TOTAL_SECONDS;
+        timerEl.classList.remove("warn");
+
+        statusBadge.textContent = "In Progress";
+        statusBadge.style.background = "rgba(250,166,51,.16)";
+        statusBadge.style.color = "var(--secondary)";
+
+        document.querySelectorAll("input, button").forEach(el => el.disabled = false);
+
+        renderExam();
+        clearInterval(timerId);
+        startTimer();
+        window.scrollTo({top:0, behavior:"smooth"});
+        updateSubmitState();
+    });
+
+
+    nameInput.addEventListener("input", updateSubmitState);
+
+    window.addEventListener("beforeunload", (e) => {
+        if (!submitted) {
+        e.preventDefault();
+        e.returnValue = "";
+        }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && !submitted) submitExam("Left Tab");
+    });
+
+    // =========================
+    // Init
+    // =========================
+    renderExam();
+    startTimer();
+    </script>
+    </body>
+    </html>
